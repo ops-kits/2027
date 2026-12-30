@@ -24,7 +24,7 @@ logs
 !.env.example
 
 # Music that may not be published
-private
+# private
 
 # Tests
 test-results

@@ -1,0 +1,55 @@
+import { existsSync } from 'node:fs'
+import { expect, test, type Page } from '@playwright/test'
+
+const film = (page: Page, key: string) => page.evaluate((k) => (window as any).film.state[k], key)
+const go = (page: Page, position: number) => page.evaluate((p) => scrollTo(0, (window as any).film.yOf(p)), position)
+
+test('plays from the foggy window to the new year', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  page.on('console', (m) => m.type() === 'error' && errors.push(m.text()))
+  page.on('response', (r) => r.status() >= 400 && errors.push(`${r.status()} ${r.url()}`))
+
+  // On a phone the save button opens the share menu: catch the picture instead of opening the real menu.
+  await page.addInitScript(() => {
+    navigator.canShare = () => true
+    navigator.share = async (data) => void ((window as any).shared = data?.files?.[0])
+  })
+
+  await page.goto('/')
+  await page.waitForSelector('body.ready', { timeout: 40_000 })
+  expect(await film(page, 'opened')).toBe(false)
+
+  await page.waitForTimeout(1500)
+  await page.touchscreen.tap(200, 200)
+  await expect.poll(() => film(page, 'opened')).toBe(true)
+  await expect.poll(() => film(page, 'part')).toBe(0) // the sad part of the song
+  await expect.poll(() => film(page, 'vol')).toBeGreaterThan(0.6)
+
+  await go(page, 2.25)
+  for (const stage of [3, 7, 10]) {
+    await page.locator('#chips button').first().tap()
+    await expect.poll(() => film(page, 'stage'), { timeout: 9000 }).toBe(stage)
+  }
+  await expect(page.locator('#who')).toHaveText('អូនគេ')
+
+  await go(page, 6.5)
+  await expect.poll(() => film(page, 'part')).toBe(1) // midnight: the chorus
+
+  await go(page, 9.2)
+  await expect(page.locator('#by')).toBeVisible()
+  await page.locator('#save').tap()
+  await expect.poll(() => page.evaluate(() => (window as any).shared?.name)).toBe('happy-new-year-2027.png')
+  expect(await page.evaluate(() => (window as any).shared.size)).toBeGreaterThan(100_000)
+  await page.screenshot({ path: 'test-results/end.png' })
+
+  await page.locator('#again').tap()
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(0)
+  expect(errors).toEqual([])
+})
+
+test('the published site never contains the private song', async ({ page }) => {
+  expect(existsSync('.output/public/private')).toBe(false)
+  await page.goto('/')
+  await expect(page.locator('#by')).toContainText('Kevin MacLeod')
+})

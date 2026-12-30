@@ -21,6 +21,11 @@ pnpm test       # builds the site and plays the whole film in Chrome
 
 A song you may not publish goes to `private/`. Git ignores it and only `pnpm dev` plays it.
 
+## Sharing
+
+The preview picture is `public/og.jpg`, the words are in `app/app.vue`, and ready Facebook captions are in `docs/FACEBOOK.md`.
+If the address changes, set `NUXT_PUBLIC_SITE_URL`.
+
 ## Credits
 
 - Music: "Reign" Kevin MacLeod (incompetech.com), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Volume changed, looped.

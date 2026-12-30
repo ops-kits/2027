@@ -1,13 +1,33 @@
 <script setup lang="ts">
 import { startFilm } from '~/film/film.js'
 
-const { song } = useRuntimeConfig().public
+const { song, siteUrl } = useRuntimeConfig().public
 const message = ref('កំពុងបើក...')
 
+const title = 'ឆ្លងឆ្នាំម្នាក់ឯង 2027'
+const description = 'គេមានគូ ខ្ញុំមាន Deadline! ជូតកញ្ចក់ ហើយរាប់ថយក្រោយចូលឆ្នាំថ្មីជាមួយគ្នា 🎆'
+
+useSeoMeta({
+  title,
+  description,
+  themeColor: '#04060f',
+  ogType: 'website',
+  ogUrl: siteUrl,
+  ogLocale: 'km_KH',
+  ogSiteName: title,
+  ogTitle: title,
+  ogDescription: description,
+  ogImage: `${siteUrl}/og.jpg`,
+  ogImageType: 'image/jpeg',
+  ogImageWidth: 1200,
+  ogImageHeight: 630,
+  ogImageAlt: 'អ្នកសរសេរកូដម្នាក់ និងឆ្មាមួយក្បាល មើលកាំជ្រួច 2027 នៅភ្នំពេញ',
+  twitterCard: 'summary_large_image',
+})
+
 useHead({
-  title: 'ឆ្លងឆ្នាំម្នាក់ឯង 2027',
-  meta: [{ name: 'description', content: 'សួស្តីឆ្នាំថ្មី 2027 សម្រាប់អ្នកឆ្លងឆ្នាំម្នាក់ឯង' }],
   link: [
+    { rel: 'canonical', href: siteUrl },
     { rel: 'icon', href: '/favicon.ico', sizes: '32x32' },
     { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
     { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },

@@ -11,7 +11,8 @@ export default defineNuxtConfig({
   devtools: { enabled: false },
   modules: ['@nuxt/fonts'],
   css: ['~/assets/film.css'],
-  runtimeConfig: { public: { song } },
+  // Change the address with NUXT_PUBLIC_SITE_URL. Link previews need the full address.
+  runtimeConfig: { public: { song, siteUrl: 'https://2027.limmengty.com' } },
   // The film also draws with these fonts on canvas, so they are always loaded.
   fonts: {
     defaults: { subsets: ['khmer', 'latin'], styles: ['normal'] },

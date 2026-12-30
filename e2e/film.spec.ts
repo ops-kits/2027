@@ -72,3 +72,14 @@ test('starts the fireworks by itself at the real midnight', async ({ page }) => 
   await page.waitForTimeout(1500)
   await page.screenshot({ path: 'test-results/midnight.png' })
 })
+
+test('has a link preview with a picture', async ({ page, request }) => {
+  const html = await (await request.get('/')).text() // what Facebook reads: no JavaScript
+  for (const tag of ['og:title', 'og:description', 'og:url', 'twitter:card', 'rel="canonical"'])
+    expect(html).toContain(tag)
+  const image = html.match(/property="og:image" content="([^"]+)"/)?.[1] ?? ''
+  expect(image).toMatch(/^https:/)
+  await page.goto(new URL(image).pathname)
+  const size = await page.locator('img').evaluate((i: HTMLImageElement) => [i.naturalWidth, i.naturalHeight])
+  expect(size).toEqual([1200, 630])
+})

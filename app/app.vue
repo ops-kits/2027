@@ -70,10 +70,10 @@ onMounted(async () => {
       <section id="end" class="side" data-a="8.35" data-b="99">
         <h2>សួស្តីឆ្នាំថ្មី 2027</h2>
         <p>មានឆ្មានៅជាមួយ ក៏គ្រាន់ដែរ</p>
-        <div class="row"><button id="save">រក្សាទុករូប</button><button id="again" class="alt">មើលម្តងទៀត</button></div>
-        <small id="by"
-          >ភ្លេង: <a :href="song.link" target="_blank" rel="noopener">{{ song.credit }}</a></small
-        >
+        <div class="row">
+          <button id="save">រក្សាទុករូប</button><button id="again" class="alt">មើលម្តងទៀត</button>
+          <a id="by" href="/credits.txt" target="_blank" aria-label="ភ្លេង">♪</a>
+        </div>
       </section>
     </div>
     <div id="dim"></div>

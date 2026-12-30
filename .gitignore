@@ -29,3 +29,6 @@ private
 # Tests
 test-results
 playwright-report
+
+# Notes only for me
+docs/FACEBOOK.md

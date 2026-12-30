@@ -23,7 +23,7 @@ A song you may not publish goes to `private/`. Git ignores it and only `pnpm dev
 
 ## Sharing
 
-The preview picture is `public/og.jpg`, the words are in `app/app.vue`, and ready Facebook captions are in `docs/FACEBOOK.md`.
+The preview picture is `public/og.jpg` and the words are in `app/app.vue`.
 If the address changes, set `NUXT_PUBLIC_SITE_URL`.
 
 ## Credits

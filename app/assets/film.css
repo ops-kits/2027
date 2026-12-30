@@ -570,12 +570,12 @@ button:focus-visible {
   filter: brightness(0.86) drop-shadow(0 10px 18px #0009);
 }
 #by {
-  display: block;
-  margin-top: 8px;
-  font-size: 13px;
-  opacity: 0.85;
-}
-#by a {
-  color: inherit;
+  align-self: center;
+  width: 44px;
+  line-height: 44px;
+  border-radius: 50%;
+  color: #ffffffb3;
+  font-size: 18px;
+  text-decoration: none;
   pointer-events: auto;
 }

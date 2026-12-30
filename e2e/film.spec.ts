@@ -51,7 +51,8 @@ test('plays from the foggy window to the new year', async ({ page }) => {
 test('the published site never contains the private song', async ({ page }) => {
   expect(existsSync('.output/public/private')).toBe(false)
   await page.goto('/')
-  await expect(page.locator('#by')).toContainText('Kevin MacLeod')
+  const credits = await page.locator('#by').getAttribute('href')
+  expect(await (await page.request.get(credits!)).text()).toContain('Kevin MacLeod')
 })
 
 test('starts the fireworks by itself at the real midnight', async ({ page }) => {

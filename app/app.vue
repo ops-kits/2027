@@ -7,6 +7,11 @@ const message = ref('កំពុងបើក...')
 useHead({
   title: 'ឆ្លងឆ្នាំម្នាក់ឯង 2027',
   meta: [{ name: 'description', content: 'សួស្តីឆ្នាំថ្មី 2027 សម្រាប់អ្នកឆ្លងឆ្នាំម្នាក់ឯង' }],
+  link: [
+    { rel: 'icon', href: '/favicon.ico', sizes: '32x32' },
+    { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
+    { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
+  ],
   htmlAttrs: { lang: 'km', class: 'shut' },
   bodyAttrs: { class: 'shutb' },
 })
@@ -58,7 +63,20 @@ onMounted(async () => {
       <p>ជួយឆ្មាជូតកញ្ចក់ផង</p>
       <small>ពាក់កាស ស្តាប់ពីរោះជាង</small>
     </div>
-    <button id="snd" class="alt" aria-pressed="true">បិទសំឡេង</button>
+    <button id="snd" class="alt" aria-pressed="true" aria-label="បិទសំឡេង">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor" />
+        <path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11" />
+        <path class="off" d="m16 9.500 5 5m0-5-5 5" />
+      </svg>
+    </button>
     <div id="hint">អូសចុះ<i></i></div>
   </div>
 </template>

@@ -370,16 +370,16 @@ export const paintSkyline =
         x.fill()
       }
     }
-    for (let i = 8; i < W; i += 58) {
+    for (let i = 8; i < W; i += 104) {
       line(
         [
           [i, H - 12],
-          [i, H - 76],
+          [i, H - 94],
         ],
         '#aab4cc',
         1.6,
       )
-      flag(i + 1, H - 75, 36)
+      flag(i + 1, H - 93, 56)
     }
     for (let i = 0; i < W; i += 52) {
       x.fillStyle = '#fff0c4'

@@ -73,7 +73,7 @@ body {
   left: 50%;
   bottom: max(3vh, 12px);
   width: min(90vw, 372px);
-  height: min(84vh, 700px);
+  height: min(84dvh, 700px);
   font-family: 'Noto Sans Khmer', system-ui, sans-serif;
   font-weight: 400;
   border-radius: 44px;
@@ -303,8 +303,8 @@ body {
 @media (max-height: 760px) {
   #phone {
     border-radius: 34px;
-    height: 94vh;
-    bottom: 3vh;
+    height: calc(100dvh - 76px);
+    bottom: 10px;
   }
   #scr {
     border-radius: 26px;
@@ -435,10 +435,46 @@ button:focus-visible {
   position: fixed;
   top: 12px;
   right: 12px;
+  width: 44px;
   min-height: 44px;
-  padding: 0 16px;
-  font-size: 15px;
+  padding: 10px;
   z-index: 3;
+}
+#snd svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+#snd[aria-pressed='true'] .off,
+#snd[aria-pressed='false'] .on {
+  display: none;
+}
+.last #hint,
+.last #s0 {
+  opacity: 0 !important;
+}
+.friend {
+  align-self: center;
+  text-align: center;
+  padding: 4px 0 6px;
+  line-height: 1.7;
+  flex: none;
+}
+.friend svg {
+  display: block;
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 4px;
+  border-radius: 50%;
+}
+.friend b {
+  display: block;
+  font-size: 17px;
+  font-weight: 600;
+}
+.friend span {
+  color: #a9adb8;
+  font-size: 13px;
 }
 #hint {
   position: fixed;
@@ -507,6 +543,16 @@ button:focus-visible {
   }
   #s0 {
     top: 30%;
+  }
+  .low.side[data-a='4.32'] {
+    width: 30%;
+  }
+  .low.side::before {
+    content: '';
+    position: absolute;
+    inset: 25% -20% 25% -30%;
+    z-index: -1;
+    background: radial-gradient(closest-side, #04060fd9, #04060f00);
   }
 }
 @media (prefers-reduced-motion: reduce) {

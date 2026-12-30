@@ -24,7 +24,7 @@ test('plays from the foggy window to the new year', async ({ page }) => {
   await page.touchscreen.tap(200, 200)
   await expect.poll(() => film(page, 'opened')).toBe(true)
   await expect.poll(() => film(page, 'part')).toBe(0) // the sad part of the song
-  await expect.poll(() => film(page, 'vol')).toBeGreaterThan(0.6)
+  await expect.poll(() => film(page, 'vol')).toBeCloseTo(0.6)
 
   await go(page, 2.25)
   for (const stage of [3, 7, 10]) {
@@ -52,4 +52,23 @@ test('the published site never contains the private song', async ({ page }) => {
   expect(existsSync('.output/public/private')).toBe(false)
   await page.goto('/')
   await expect(page.locator('#by')).toContainText('Kevin MacLeod')
+})
+
+test('starts the fireworks by itself at the real midnight', async ({ page }) => {
+  await page.addInitScript(() => {
+    const now = Date.now.bind(Date)
+    Date.now = () => now() + ((window as any).shift ?? 0)
+  })
+  await page.goto('/')
+  await page.waitForSelector('body.ready', { timeout: 40_000 })
+  await page.waitForTimeout(1500)
+  await page.touchscreen.tap(200, 200)
+  await expect.poll(() => film(page, 'opened')).toBe(true)
+  await page.evaluate(() => ((window as any).shift = Date.UTC(2026, 11, 31, 17) - 7000 - Date.now()))
+  await expect(page.locator('body')).toHaveClass(/last/)
+  await page.waitForTimeout(3000)
+  await page.screenshot({ path: 'test-results/last-seconds.png' })
+  await expect.poll(() => film(page, 'part'), { timeout: 9000 }).toBe(1)
+  await page.waitForTimeout(1500)
+  await page.screenshot({ path: 'test-results/midnight.png' })
 })

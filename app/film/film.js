@@ -1589,12 +1589,15 @@ float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*n(p);p=p*2.03+7.;a*=
       const s = Math.max(0, Math.ceil((NY - Date.now()) / 1000)),
         h = (s / 3600) | 0,
         two = (n) => String(n).padStart(2, '0')
-      setClock(
-        s ? `${two(Math.min(99, h))}:${two(((s / 60) | 0) % 60)}:${two(s % 60)}` : '2027',
-        cy,
-        s ? Math.min(0.13, A * 0.142) : Math.min(0.18, A * 0.25),
-        T,
-      )
+      document.body.classList.toggle('last', s > 0 && s < 10)
+      if (s > 0 && s < 10) setClock(String(s), tall ? 0.7 : 0.63, tall ? 0.36 : 0.27, T)
+      else
+        setClock(
+          s ? `${two(Math.min(99, h))}:${two(((s / 60) | 0) % 60)}:${two(s % 60)}` : '2027',
+          cy,
+          s ? Math.min(0.13, A * 0.142) : Math.min(0.18, A * 0.25),
+          T,
+        )
       $('left').textContent = s ? 'ម៉ោងដែលនៅសល់ មុនដល់ឆ្នាំថ្មី' : 'ឆ្នាំថ្មីមកដល់ហើយ'
     } else if (cd) setClock(P < 5.4 ? '3' : P < 5.7 ? '2' : '1', tall ? 0.7 : 0.63, tall ? 0.36 : 0.27, T)
     bloom.strength = view ? 0.36 : 0.34
@@ -1726,6 +1729,7 @@ float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*n(p);p=p*2.03+7.;a*=
     const fwd = n > stage && stage >= 0
     stage = n
     let h =
+      `<div class="friend">${$('ava').querySelector('svg').outerHTML}<b>គេម្នាក់នោះ</b><span>គ្រាន់តែជាមិត្តភក្តិ</span></div>` +
       row('sep', '31 ធ្នូ 2025, 23:58') +
       row('me', 'សួស្តីឆ្នាំថ្មី 2026 ណា 🎉') +
       row('you big', '👍') +
@@ -2214,8 +2218,22 @@ float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*n(p);p=p*2.03+7.;a*=
     }
   }
 
+  // The real midnight: someone waiting at the window hears the last seconds, then the fireworks start by themselves.
+  let wait = NY - Date.now()
+  function midnight() {
+    const was = wait
+    wait = NY - Date.now()
+    if (!opened || P >= 1 || was <= 0) return
+    if (wait > 0 && wait < 9000 && Math.ceil(wait / 1000) !== Math.ceil(was / 1000)) play('heart', 1.1)
+    if (wait <= 0) {
+      trip++
+      P = 5.98
+      scrollTo(0, yOf(6.6))
+    }
+  }
   function step(dt) {
     T += dt
+    midnight()
     rainT += dt * (P > 5 && P < 6.9 ? 1 - ss(5, 5.5, P) : 1)
     lastP = P
     const w = want()
@@ -2311,7 +2329,7 @@ float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*n(p);p=p*2.03+7.;a*=
     on = true,
     songNode
   const FULLSONG = song,
-    VOL = 0.7 // the song's volume: .7 is 70%
+    VOL = 0.6 // the song's volume: 0.6 is 60%
   /* the song is unpacked while people look at the foggy window, so it starts with the first wipe */
   let songP
   const decodeSong = () =>
@@ -2404,7 +2422,7 @@ float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*n(p);p=p*2.03+7.;a*=
   }
   function setOn(v) {
     on = v
-    $('snd').textContent = on ? 'បិទសំឡេង' : 'បើកសំឡេង'
+    $('snd').setAttribute('aria-label', on ? 'បិទសំឡេង' : 'បើកសំឡេង')
     $('snd').setAttribute('aria-pressed', on)
     if (ac) {
       ac.resume()

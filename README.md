@@ -28,5 +28,6 @@ If the address changes, set `NUXT_PUBLIC_SITE_URL`.
 
 ## Credits
 
-- Music: "Reign" Kevin MacLeod (incompetech.com), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Volume changed, looped.
+- Song: "Countdownទឹកភ្នែក" The Weakend, played by YouTube from [the band's own video](https://youtu.be/dHznNd6FpM8). Set in `song.json`.
+- When YouTube cannot play: "Reign" Kevin MacLeod (incompetech.com), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Volume changed, looped.
 - Fonts: Moul, Freehand, Kantumruy Pro, Noto Sans Khmer (SIL Open Font License).

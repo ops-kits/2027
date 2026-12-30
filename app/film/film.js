@@ -8,6 +8,7 @@ import { TessellateModifier } from 'three/addons/modifiers/TessellateModifier.js
 import { toCreasedNormals, mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 import { fx } from './fx.js'
+import { createTube } from './tube.js'
 import { paintSkyline } from './skyline.js'
 
 // The whole film. `song` is {src,start,chorus}. It takes over the page, so call it once.
@@ -1692,6 +1693,7 @@ float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*n(p);p=p*2.03+7.;a*=
   function words() {
     chat()
     pawDraw()
+    document.body.classList.toggle('up', tall && ((P > 1.88 && P < 5.02) || P > 8.1))
     document.body.classList.toggle('shutb', !opened)
     for (const s of secs) {
       const o = (s.e.id === 's0' ? clear : 1) * ss(s.a, s.a + 0.1, P) * (1 - ss(s.b - 0.1, s.b, P))
@@ -1937,6 +1939,7 @@ float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*n(p);p=p*2.03+7.;a*=
     glass.uniforms.O.value.set(u, 1 - v)
     document.documentElement.classList.remove('shut')
     sound()
+    video?.open()
     T0 = T
   }
   let T0 = 0,
@@ -2338,6 +2341,7 @@ float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*n(p);p=p*2.03+7.;a*=
       if (!r.ok) throw Error('song ' + r.status)
       return new OfflineAudioContext(2, 1, 44100).decodeAudioData(await r.arrayBuffer())
     })())
+  const video = song.youtube && createTube(song.youtube)
   async function sound() {
     if (ac) return
     const AC = window.AudioContext || window.webkitAudioContext
@@ -2416,7 +2420,9 @@ float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*n(p);p=p*2.03+7.;a*=
       cd = P >= 5.1 && P < 6
     const g = (n, v, k = 0.35) => n.setTargetAtTime(v, t, k)
     g(rain.gain, P < 0.7 ? 0.45 : P < 5 ? 0.25 : P < 6 ? 0.12 : inside ? 0.15 : 0)
-    g(songG.gain, cd ? VOL * 0.3 : VOL, cd ? 0.2 : 0.5)
+    const loud = cd ? VOL * 0.3 : VOL
+    video?.update({ volume: Math.round(loud * 100), part: P >= 6 ? 1 : 0 })
+    g(songG.gain, video?.quiet() ? 0 : loud, cd ? 0.2 : 0.5)
     g(songLP.frequency, cd ? 380 : P >= 6 && P < 7 ? 18000 : P < 1 ? 5200 : inside ? 9000 : 2600)
     g(room_lp.frequency, P >= 7 ? 1100 + 900 * ss(8, 9, P) : 16000)
   }
@@ -2424,6 +2430,7 @@ float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*n(p);p=p*2.03+7.;a*=
     on = v
     $('snd').setAttribute('aria-label', on ? 'បិទសំឡេង' : 'បើកសំឡេង')
     $('snd').setAttribute('aria-pressed', on)
+    video?.setOn(on)
     if (ac) {
       ac.resume()
       master.gain.setTargetAtTime(on ? 0.9 : 0, ac.currentTime, 0.12)
@@ -2437,6 +2444,7 @@ float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*n(p);p=p*2.03+7.;a*=
   }
   document.addEventListener('visibilitychange', () => {
     if (ac) document.hidden ? ac.suspend() : ac.resume()
+    video?.setOn(on && !document.hidden)
   })
 
   $('again').onclick = () => {
@@ -2546,6 +2554,7 @@ float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*n(p);p=p*2.03+7.;a*=
         vol: songG && +songG.gain.value.toFixed(3),
         full: !!FULLSONG,
         part,
+        tube: video && { state: video.state, time: video.time, volume: video.volume },
       }
     },
     yOf,

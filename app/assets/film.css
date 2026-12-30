@@ -579,3 +579,94 @@ button:focus-visible {
   text-decoration: none;
   pointer-events: auto;
 }
+
+/* The song: YouTube's own player inside a polaroid. Nothing may cover it. */
+#pola {
+  position: fixed;
+  left: 14px;
+  bottom: 14px;
+  z-index: 1;
+  width: 216px;
+  padding: 8px 8px 4px;
+  background: #f3eee2;
+  box-shadow: 0 14px 40px #000b;
+  visibility: hidden;
+  transform: translateX(-260px) rotate(-9deg);
+  transition: transform 0.8s cubic-bezier(0.2, 1.2, 0.4, 1);
+}
+#pola iframe,
+#tube {
+  display: block;
+  width: 200px;
+  height: 200px;
+  border: 0;
+  background: #111;
+}
+#pola p {
+  color: #2a2320;
+  font:
+    400 17px/1.9 Freehand,
+    'Kantumruy Pro';
+  text-align: center;
+  white-space: nowrap;
+}
+.tube #pola {
+  visibility: visible;
+  transform: none;
+}
+.tube.up #pola {
+  padding-bottom: 8px;
+  transform: translateY(calc(26px - 100dvh + 100%));
+}
+.up #pola p {
+  display: none;
+}
+@media (min-aspect-ratio: 11/10) {
+  .tube .side {
+    padding-bottom: 250px;
+  }
+}
+@media (max-aspect-ratio: 11/10) {
+  .tube #phone {
+    height: min(84dvh, calc(100dvh - 246px));
+    bottom: 10px;
+    border-radius: 34px;
+  }
+  .tube #scr {
+    border-radius: 26px;
+  }
+  .tube .friend {
+    display: none;
+  }
+  .tube #bar {
+    padding: 8px 14px 6px;
+  }
+  .tube #log {
+    padding: 6px 12px 4px;
+    gap: 4px;
+  }
+  .tube .m {
+    font-size: 15px;
+    line-height: 1.55;
+    padding: 5px 12px;
+  }
+  .tube .big {
+    font-size: 30px;
+    padding: 0;
+  }
+  .tube .sep {
+    padding: 2px;
+  }
+  .tube #chips {
+    flex-flow: row wrap;
+    justify-content: flex-end;
+    padding: 4px 10px 6px;
+  }
+  .tube #chips button {
+    font-size: 15px;
+    padding: 2px 13px;
+  }
+  .tube #in {
+    padding: 4px 14px 10px;
+  }
+}

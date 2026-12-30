@@ -97,6 +97,10 @@ onMounted(async () => {
         <path class="off" d="m16 9.500 5 5m0-5-5 5" />
       </svg>
     </button>
+    <div v-if="song.youtube" id="pola">
+      <div id="tube"></div>
+      <p>Countdownទឹកភ្នែក</p>
+    </div>
     <div id="hint">អូសចុះ<i></i></div>
   </div>
 </template>

@@ -34,6 +34,6 @@ else:  # the place where 8 seconds after are loudest against 8 seconds before
 start = max(0, next(i for i in range(n) if db(E[i]) > -45) / 20 - .05); c = int(at * 20); g1, g2 = -21 - db(mean(int(start * 20), c)), -17 - db(mean(c, n)); g1, g2 = min(g1, 26), min(g2, 26)
 vol = f"volume='if(lt(t,{at:.3f}),{10 ** (g1 / 20):.4f},{10 ** (g2 / 20):.4f})':eval=frame,alimiter=limit=0.89:level=false"
 subprocess.run([ff, '-v', 'error', '-y', '-i', a.file, '-vn', '-map_metadata', '-1', '-af', vol, '-ar', '44100', '-ac', '2', '-b:a', '128k', str(mp3)], check=True)
-info.write_text(json.dumps(dict(src='/song.mp3' if a.public else '/private/song.mp3', start=round(start, 3), chorus=round(at, 3)), ensure_ascii=False, indent=2) + '\n', 'utf-8', newline='\n')
+info.write_text(json.dumps(dict(src='/song.mp3' if a.public else '/private/song.mp3', start=round(start, 3), chorus=round(at, 3), youtube=''), ensure_ascii=False, indent=2) + '\n', 'utf-8', newline='\n')
 if a.public: (root / 'public/credits.txt').write_text(f'Music: {a.credit}\n{a.link}\n', 'utf-8', newline='\n')
 print(f'Song {int(long // 60)}:{int(long % 60):02d}, chorus at {int(at // 60)}:{at % 60:05.2f}. Volume: quiet part {g1:+.0f} dB, chorus {g2:+.0f} dB')

@@ -1,0 +1,138 @@
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #ffc60b;
+  color: #16257a;
+  font:
+    700 18px/1.6 'Kantumruy Pro',
+    sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+h1 {
+  position: fixed;
+  inset: 1dvh 0 auto;
+  margin: 0;
+  font: 400 min(25.5vw, 11dvh)/1.27 Koulen;
+  color: #d9261c;
+  text-align: center;
+  will-change: transform;
+}
+h1 span {
+  display: block;
+}
+canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+  opacity: 0;
+}
+canvas.on {
+  opacity: 1;
+}
+canvas:active {
+  cursor: grabbing;
+}
+.bar {
+  position: fixed;
+  left: 50%;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  width: min(100% - 32px, 440px);
+  transform: translateX(-50%);
+  display: flex;
+  height: 60px;
+  transition: transform 0.35s cubic-bezier(0.5, 0, 0.8, 0.4);
+}
+.bar label {
+  display: grid;
+  place-items: center;
+  padding: 0 16px;
+  background: #16257a;
+  color: #fffdf5;
+}
+input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  border-radius: 0;
+  background: #fffdf5;
+  color: #d9261c;
+  font: 400 28px/60px Koulen;
+  padding: 0 14px;
+  outline-offset: -4px;
+  user-select: text;
+}
+input::placeholder {
+  color: #9b5b57;
+}
+button {
+  font: inherit;
+  border: 0;
+  border-radius: 0;
+  padding: 0 24px;
+  background: #d9261c;
+  color: #fffdf5;
+  cursor: pointer;
+  white-space: nowrap;
+}
+button:hover {
+  background: #b81c13;
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 4px solid #16257a;
+}
+#end button {
+  flex: 1;
+  padding: 0 10px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#end button:first-child {
+  background: #fffdf5;
+  color: #16257a;
+}
+#end button:focus-visible {
+  outline-color: #ffc60b;
+}
+.friend #ask label,
+.friend #ask input,
+.friend #send {
+  display: none;
+}
+.friend .bar {
+  width: min(100% - 32px, 260px);
+}
+.friend #ask button {
+  flex: 1;
+  font-size: 22px;
+}
+.off {
+  transform: translate(-50%, 140px) !important;
+  visibility: hidden;
+  transition:
+    transform 0.35s,
+    visibility 0s 0.35s !important;
+}
+@media (min-aspect-ratio: 1/1) {
+  h1 {
+    inset: 22dvh 3vw auto;
+    font-size: 11vw;
+    display: flex;
+    justify-content: space-between;
+  }
+}
+p {
+  position: fixed;
+  inset: auto 0 40px;
+  margin: 0;
+  text-align: center;
+}

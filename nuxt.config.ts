@@ -10,16 +10,23 @@ export default defineNuxtConfig({
   compatibilityDate: '2026-12-31',
   devtools: { enabled: false },
   modules: ['@nuxt/fonts'],
-  css: ['~/assets/film.css'],
+  // happyKey: the SHA-256 of my-key.txt. Only a browser with that key may write names on /happy.
   // Change the address with NUXT_PUBLIC_SITE_URL. Link previews need the full address.
-  runtimeConfig: { public: { song, siteUrl: 'https://2027.limmengty.com' } },
+  runtimeConfig: {
+    public: {
+      song,
+      siteUrl: 'https://2027.limmengty.com',
+      happyKey: 'd7c2f4c263eadd9aa2f64eb6da3065fc916898a5733c4506f45853c80bc58003',
+    },
+  },
   // The film also draws with these fonts on canvas, so they are always loaded.
   fonts: {
     defaults: { subsets: ['khmer', 'latin'], styles: ['normal'] },
     families: [
+      { name: 'Koulen', weights: [400], global: true },
       { name: 'Moul', weights: [400], global: true },
       { name: 'Freehand', weights: [400], global: true },
-      { name: 'Kantumruy Pro', weights: [600], global: true },
+      { name: 'Kantumruy Pro', weights: [600, 700], global: true },
       { name: 'Noto Sans Khmer', weights: [400, 600], global: true },
     ],
   },
